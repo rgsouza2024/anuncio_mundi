@@ -55,21 +55,22 @@ def main() -> None:
             assert "offers" not in structured_data
             assert "price" not in json.dumps(structured_data)
             common_area_cards = page.locator(".common-area-card")
-            assert common_area_cards.count() == 17
+            assert common_area_cards.count() == 18
             assert page.locator(".common-area-card:visible").count() == (
-                6 if width == 360 else 17
+                6 if width == 360 else 18
             )
             assert page.get_by_role(
-                "button", name="Ver todas as 21 fotos"
+                "button", name="Ver todas as 22 fotos"
             ).count() == (1 if width == 360 else 0)
             assert page.get_by_role(
-                "button", name="Ver todas as 17 fotos"
+                "button", name="Ver todas as 18 fotos"
             ).count() == (1 if width == 360 else 0)
             common_area_text = (
                 page.locator(".common-areas-gallery").text_content() or ""
             )
             assert "Piscina e cascatas" in common_area_text
             assert "Piscina à noite" in common_area_text
+            assert "Vista noturna da piscina" in common_area_text
             assert "Piscina e vista" in common_area_text
             assert "Praça do Fogo" in page.locator(".common-areas-gallery").inner_text()
             assert "2001" not in page.locator("body").inner_text()
@@ -149,14 +150,14 @@ def main() -> None:
                 first_gallery.click()
                 dialog = page.get_by_role("dialog")
                 assert dialog.is_visible()
-                assert "01 / 21" in dialog.inner_text()
+                assert "01 / 22" in dialog.inner_text()
                 assert dialog.get_by_role("button", name="Fechar galeria").is_visible()
                 box = dialog.bounding_box()
                 assert box is not None and box["width"] >= width and box["height"] >= height
                 page.wait_for_timeout(300)
                 page.screenshot(path=args.output_dir / "lightbox-360.png")
                 page.keyboard.press("ArrowRight")
-                assert "02 / 21" in dialog.inner_text()
+                assert "02 / 22" in dialog.inner_text()
                 page.keyboard.press("Escape")
                 assert not dialog.is_visible()
                 assert first_gallery.evaluate("element => element === document.activeElement")

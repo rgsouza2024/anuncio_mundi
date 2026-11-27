@@ -581,9 +581,9 @@ h2 {
 }
 
 .gallery-item:nth-child(6),
-.gallery-item:nth-child(11),
-.gallery-item:nth-child(14),
-.gallery-item:nth-child(16) {
+.gallery-item:nth-child(12),
+.gallery-item:nth-child(15),
+.gallery-item:nth-child(17) {
   grid-row: span 2;
 }
 

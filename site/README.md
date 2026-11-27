@@ -48,7 +48,7 @@ As capturas do smoke são gravadas em `.test-artifacts/smoke/`. O Lighthouse aud
 
 Os dados comerciais, a modalidade de negociação (`Porteira fechada`), o valor aproximado do condomínio, o telefone, a mensagem do WhatsApp, as comodidades e as galerias ficam centralizados em `src/data/property.ts`. O site não exibe o valor de venda do imóvel na interface, nos metadados de compartilhamento (Open Graph / Twitter) nem nos dados estruturados (`JSON-LD`).
 
-A galeria principal do apartamento reúne 21 fotografias (exibindo 8 na grade inicial em telas móveis com o botão *"Ver todas as 21 fotos"* para abrir o lightbox completo) e a seção do condomínio reúne 17 fotografias (exibindo 6 na grade inicial em telas móveis com o botão *"Ver todas as 17 fotos"*). As imagens públicas estão organizadas por ambiente em `public/images/`; o acervo mestre permanece fora da pasta pública, em `../assets-webp/`.
+A galeria principal do apartamento reúne 22 fotografias (exibindo 8 na grade inicial em telas móveis com o botão *"Ver todas as 22 fotos"* para abrir o lightbox completo) e a seção do condomínio reúne 18 fotografias (exibindo 6 na grade inicial em telas móveis com o botão *"Ver todas as 18 fotos"*). As imagens públicas estão organizadas por ambiente em `public/images/`; o acervo mestre permanece fora da pasta pública, em `../assets-webp/`.
 
 Ao atualizar o conteúdo:
 
