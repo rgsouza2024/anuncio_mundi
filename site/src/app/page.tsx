@@ -2,9 +2,13 @@ import Image from "next/image";
 import { CommonAreasGallery } from "@/components/common-areas-gallery";
 import { Gallery } from "@/components/gallery";
 import { Header } from "@/components/header";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { property, whatsappUrl } from "@/data/property";
 
-const whatsappHref = whatsappUrl();
+const contactsWithHref = property.contacts.map((contact) => ({
+  ...contact,
+  href: whatsappUrl(contact.phoneNormalized),
+}));
 
 export default function Home() {
   const structuredData = {
@@ -30,7 +34,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <Header whatsappHref={whatsappHref} />
+      <Header />
 
       <main id="top">
         <section className="hero" id="visao-geral" aria-labelledby="hero-title">
@@ -61,8 +65,8 @@ export default function Home() {
                 <strong>{property.dealModality}</strong>
               </div>
               <div className="hero-actions">
-                <a className="button button-gold" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                  Agendar uma visita <span aria-hidden="true">↗</span>
+                <a className="button button-gold" href="#contato">
+                  Agendar uma visita <span aria-hidden="true">↓</span>
                 </a>
                 <a className="text-link" href="#imovel">Conhecer o imóvel <span aria-hidden="true">↓</span></a>
               </div>
@@ -251,11 +255,21 @@ export default function Home() {
               <strong>{property.dealModality}</strong>
               <p>Imóvel informado como quitado, escriturado e registrado.</p>
             </div>
-            <a className="contact-action" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-              <span>Fale pelo WhatsApp</span>
-              <strong>{property.phone}</strong>
-              <i aria-hidden="true">↗</i>
-            </a>
+            <div className="contact-actions" aria-label="Contatos pelo WhatsApp">
+              {contactsWithHref.map((contact) => (
+                <a
+                  key={contact.id}
+                  className="contact-action"
+                  href={contact.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{contact.label} · WhatsApp</span>
+                  <strong>{contact.phone}</strong>
+                  <i aria-hidden="true">↗</i>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </main>
@@ -272,18 +286,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <a
-        className="whatsapp-float"
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Abrir conversa pelo WhatsApp"
-      >
-        <span className="whatsapp-label" aria-hidden="true">Falar pelo WhatsApp</span>
-        <svg aria-hidden="true" viewBox="0 0 32 32" focusable="false">
-          <path d="M16.04 3A12.92 12.92 0 0 0 5.05 22.72L3.2 29l6.45-1.8A12.96 12.96 0 1 0 16.04 3Zm0 23.58c-2.17 0-4.3-.59-6.14-1.7l-.44-.26-3.82 1.06 1.02-3.73-.29-.46A10.53 10.53 0 1 1 16.04 26.58Zm5.78-7.9c-.31-.16-1.87-.92-2.16-1.03-.29-.1-.5-.16-.71.16-.21.31-.81 1.03-1 1.24-.18.21-.36.24-.68.08-.31-.16-1.33-.49-2.53-1.56a9.48 9.48 0 0 1-1.75-2.17c-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.11-.21.06-.4-.02-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.39-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.42 4.8.76.32 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.87-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z" />
-        </svg>
-      </a>
+      <WhatsAppFloat contacts={contactsWithHref} />
     </>
   );
 }

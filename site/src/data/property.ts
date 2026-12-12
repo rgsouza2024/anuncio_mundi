@@ -14,6 +14,13 @@ export type CommonAreaImage = {
   height: number;
 };
 
+export type Contact = {
+  id: string;
+  label: string;
+  phone: string;
+  phoneNormalized: string;
+};
+
 function resolveSiteUrl() {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const vercelUrl =
@@ -80,8 +87,20 @@ export const property = {
   parking,
   position,
   orientation,
-  phone: "+55 62 99945-5780",
-  phoneNormalized: "5562999455780",
+  contacts: [
+    {
+      id: "proprietario",
+      label: "Proprietário",
+      phone: "+55 62 99870-0055",
+      phoneNormalized: "5562998700055",
+    },
+    {
+      id: "corretor",
+      label: "Wellington (Corretor)",
+      phone: "+55 62 99945-5780",
+      phoneNormalized: "5562999455780",
+    },
+  ] satisfies Contact[],
   whatsappMessage:
     `Olá! Vi o site do apartamento no ${name} e gostaria de receber mais informações e agendar uma visita.`,
   siteUrl: resolveSiteUrl(),
@@ -176,8 +195,8 @@ export const property = {
   ] satisfies GalleryImage[],
 } as const;
 
-export function whatsappUrl() {
-  return `https://wa.me/${property.phoneNormalized}?text=${encodeURIComponent(property.whatsappMessage)}`;
+export function whatsappUrl(phoneNormalized: string) {
+  return `https://wa.me/${phoneNormalized}?text=${encodeURIComponent(property.whatsappMessage)}`;
 }
 
 export const navigation = [

@@ -3,11 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/data/property";
 
-type HeaderProps = {
-  whatsappHref: string;
-};
-
-export function Header({ whatsappHref }: HeaderProps) {
+export function Header() {
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -61,7 +57,7 @@ export function Header({ whatsappHref }: HeaderProps) {
         ))}
       </nav>
 
-      <a className="header-cta" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+      <a className="header-cta" href="#contato">
         Falar pelo WhatsApp
       </a>
 
@@ -86,7 +82,7 @@ export function Header({ whatsappHref }: HeaderProps) {
               {item.label}
             </a>
           ))}
-          <a className="mobile-contact" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <a className="mobile-contact" href="#contato" onClick={() => setOpen(false)}>
             Falar pelo WhatsApp
           </a>
         </nav>

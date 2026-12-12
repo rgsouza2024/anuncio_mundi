@@ -105,12 +105,45 @@ def main() -> None:
             assert "unsafe-eval" not in response.headers.get(
                 "content-security-policy", ""
             )
-            assert page.locator('a[href^="https://wa.me/5562999455780"]').count() >= 3
+            contact_section = page.locator("#contato")
+            contact_text = contact_section.text_content() or ""
+            assert "Proprietário" in contact_text
+            assert "Wellington (Corretor)" in contact_text
+            assert (
+                contact_section.locator(
+                    'a[href^="https://wa.me/5562998700055"]'
+                ).count()
+                == 1
+            )
+            assert (
+                contact_section.locator(
+                    'a[href^="https://wa.me/5562999455780"]'
+                ).count()
+                == 1
+            )
             whatsapp_float = page.get_by_role(
-                "link", name="Abrir conversa pelo WhatsApp"
+                "button", name="Escolher contato pelo WhatsApp"
             )
             assert whatsapp_float.is_visible()
             assert whatsapp_float.locator("svg").count() == 1
+            whatsapp_float.click()
+            whatsapp_menu = page.locator("#whatsapp-menu")
+            assert whatsapp_menu.is_visible()
+            assert (
+                whatsapp_menu.locator(
+                    'a[href^="https://wa.me/5562998700055"]'
+                ).count()
+                == 1
+            )
+            assert (
+                whatsapp_menu.locator(
+                    'a[href^="https://wa.me/5562999455780"]'
+                ).count()
+                == 1
+            )
+            page.keyboard.press("Escape")
+            assert whatsapp_menu.count() == 0
+            expect(whatsapp_float).to_be_focused()
             assert page.locator('a[href*="google.com/maps"][rel*="noopener"]').count() == 1
             page.close()
             page = browser.new_page(viewport={"width": width, "height": height})
