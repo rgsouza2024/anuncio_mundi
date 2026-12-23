@@ -108,16 +108,10 @@ def main() -> None:
             contact_section = page.locator("#contato")
             contact_text = contact_section.text_content() or ""
             assert "Proprietário" in contact_text
-            assert "Wellington (Corretor)" in contact_text
+            assert "Wellington (Corretor)" not in contact_text
             assert (
                 contact_section.locator(
                     'a[href^="https://wa.me/5562998700055"]'
-                ).count()
-                == 1
-            )
-            assert (
-                contact_section.locator(
-                    'a[href^="https://wa.me/5562999455780"]'
                 ).count()
                 == 1
             )
@@ -132,12 +126,6 @@ def main() -> None:
             assert (
                 whatsapp_menu.locator(
                     'a[href^="https://wa.me/5562998700055"]'
-                ).count()
-                == 1
-            )
-            assert (
-                whatsapp_menu.locator(
-                    'a[href^="https://wa.me/5562999455780"]'
                 ).count()
                 == 1
             )

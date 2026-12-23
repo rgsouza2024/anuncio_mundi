@@ -94,12 +94,6 @@ export const property = {
       phone: "+55 62 99870-0055",
       phoneNormalized: "5562998700055",
     },
-    {
-      id: "corretor",
-      label: "Wellington (Corretor)",
-      phone: "+55 62 99945-5780",
-      phoneNormalized: "5562999455780",
-    },
   ] satisfies Contact[],
   whatsappMessage:
     `Olá! Vi o site do apartamento no ${name} e gostaria de receber mais informações e agendar uma visita.`,
